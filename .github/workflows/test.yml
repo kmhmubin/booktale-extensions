@@ -1,0 +1,39 @@
+name: Test plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Index lists every plugin's current bytes
+        run: python3 -I tools/check_index.py
+
+      # booktale-cli runs plugins exactly as the app does. Built from the app's main branch, cached per commit.
+      - name: Booktale commit
+        id: app
+        run: echo "sha=$(git ls-remote https://github.com/kmhmubin/booktale refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cli
+        with:
+          path: ~/.cargo/bin/booktale-cli
+          key: booktale-cli-${{ steps.app.outputs.sha }}
+      - if: steps.cli.outputs.cache-hit != 'true'
+        run: cargo install --locked --git https://github.com/kmhmubin/booktale --rev ${{ steps.app.outputs.sha }} booktale-cli
+
+      # Live sites: a run from CI can hit Cloudflare checks or a site being down, so this reports without failing.
+      # Look at its output for the plugins you changed.
+      - name: Run changed plugins against their sites
+        continue-on-error: true
+        run: |
+          base=${{ github.event.pull_request.base.sha || github.event.before }}
+          changed=$(git diff --name-only "$base" HEAD -- '*.js' 2>/dev/null || ls ./*.js)
+          [ -n "$changed" ] || { echo "No plugin changed"; exit 0; }
+          booktale-cli test-sources $changed
