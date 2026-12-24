@@ -24,6 +24,7 @@ cargo install --git https://github.com/kmhmubin/booktale booktale-cli
 ```
 
 1. **Against the live site:** `booktale-cli test-sources <id>.js` runs list, search, novel page and a chapter.
+   `booktale-cli source-novel <id>.js <novel url>` loads one novel page (try a long one: the sandbox has 64 MB);
    `booktale-cli source-read <id>.js <chapter url>` prints one chapter's text.
 2. **On a phone,** with a debug Booktale build connected over adb: run `tools/serve.sh`, then in the app
    **Extensions › Repositories › Add Developer Repository**. It lists this checkout as "Booktale (dev)";
