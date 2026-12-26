@@ -1,6 +1,6 @@
 // Fiction Zone (fictionzone.net), after LNReader's plugin. Everything comes from the site's JSON API, reached
 // through its own proxy: POST /api/__api_party/fictionzone with the API path in the body. Guests get the start of
-// each chapter only ("Please, Login to continue reading."), so chapters ask for sign-in; signed in, the site's
+// each chapter only ("Please, Login to continue reading."), shown with a note to sign in; signed in, the site's
 // token (cookie fz_access_token) goes along as a bearer header and the whole text comes back. Chapter addresses are the site's (/novel/<slug>/<chapter id>), with the novel id in the #fragment,
 // which never reaches the site.
 const BASE = 'https://fictionzone.net';
@@ -47,7 +47,7 @@ defineHtmlSource({
   name: 'Fiction Zone',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.0.1',
   api: 2,
   allowedDomains: ['fictionzone.net'],
   // Login is a dialog on the home page.
@@ -105,8 +105,8 @@ defineHtmlSource({
     const id = /\/novel\/[^/]+\/(\d+)/.exec(url)?.[1];
     const novel = /#novel=(\d+)/.exec(url)?.[1] || api(`/platform/novel-details?slug=${slugOf(url)}`).data.id;
     const r = api(`/platform/chapter-content?novel_id=${novel}&chapter_id=${id}`);
-    // A guest gets the opening only: ask for sign-in rather than keep a cut-off chapter.
-    if (r.message === PREVIEW) bt.needSignIn(r.message);
-    return r.data.content ? paragraphs(r.data.content) : null;
+    const text = r.data.content ? paragraphs(r.data.content) : null;
+    // ponytail: a guest gets the opening only; show it with a note (a download keeps the cut text until re-downloaded).
+    return r.message === PREVIEW && text ? `${text}<p><i>Sign in on Fiction Zone's browse page to read the rest of this chapter.</i></p>` : text;
   },
 });

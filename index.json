@@ -75,9 +75,9 @@
       "id": "fictionzone",
       "name": "Fiction Zone",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "url": "fictionzone.js",
-      "sha256": "8d3c2c0a37040bd0d1a7532291ae40e2a841f4e748aa9b95d3e937e987cff82b",
+      "sha256": "04f257048b839183d1d9daf2c25b0ed2eebf6bbc8b81c919a21675c847c06d13",
       "base_url": "https://fictionzone.net",
       "allowed_domains": [
         "fictionzone.net"
