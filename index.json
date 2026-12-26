@@ -2,6 +2,20 @@
   "name": "Booktale",
   "plugins": [
     {
+      "id": "asianovel",
+      "name": "Asianovel",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "asianovel.js",
+      "sha256": "b08ec0fc6095610fa1d2664636f0ff2c43bed99eefce4b370cde18ab992ad50e",
+      "base_url": "https://www.asianovel.net",
+      "allowed_domains": [
+        "asianovel.net"
+      ],
+      "nsfw": false,
+      "icon": "icons/asianovel.png"
+    },
+    {
       "id": "chikari",
       "name": "Chikari",
       "lang": "en",
@@ -30,6 +44,20 @@
       "icon": "icons/cyrisia.png"
     },
     {
+      "id": "empirenovel",
+      "name": "Empire Novel",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "empirenovel.js",
+      "sha256": "d1c4048a34628c228292bf00a31ce5ac594d7921c664608cfe987bc44916ae84",
+      "base_url": "https://www.empirenovel.com",
+      "allowed_domains": [
+        "empirenovel.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/empirenovel.png"
+    },
+    {
       "id": "fenrirrealm",
       "name": "Fenrir Realm",
       "lang": "en",
@@ -42,6 +70,21 @@
       ],
       "nsfw": false,
       "icon": "icons/fenrirrealm.png"
+    },
+    {
+      "id": "fictionzone",
+      "name": "Fiction Zone",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "fictionzone.js",
+      "sha256": "8d3c2c0a37040bd0d1a7532291ae40e2a841f4e748aa9b95d3e937e987cff82b",
+      "base_url": "https://fictionzone.net",
+      "allowed_domains": [
+        "fictionzone.net"
+      ],
+      "nsfw": false,
+      "icon": "icons/fictionzone.png",
+      "api": 2
     },
     {
       "id": "freewebnovel",
@@ -111,6 +154,23 @@
       ],
       "nsfw": false,
       "icon": "icons/lnori.png"
+    },
+    {
+      "id": "mvlempyr",
+      "name": "MVLEMPYR",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "mvlempyr.js",
+      "sha256": "847ac667ad04bd792c5afc36b101a6a6423415513b7faf7a8f430c36821eabe2",
+      "base_url": "https://www.mvlempyr.io",
+      "allowed_domains": [
+        "mvlempyr.io",
+        "chap.heliosarchive.online",
+        "assets.mvlempyr.app"
+      ],
+      "nsfw": false,
+      "icon": "icons/mvlempyr.png",
+      "api": 2
     },
     {
       "id": "novelarchive",
@@ -200,6 +260,35 @@
       "icon": "icons/novelfull.png"
     },
     {
+      "id": "novelhall",
+      "name": "NovelHall",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "novelhall.js",
+      "sha256": "fd6d0e07f8b4d34e64d6caa54b9563199cfd47123e6c102b7f978bbae554eb88",
+      "base_url": "https://www.novelhall.com",
+      "allowed_domains": [
+        "novelhall.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/novelhall.png"
+    },
+    {
+      "id": "novelito",
+      "name": "Novelito",
+      "lang": "en",
+      "version": "1.0.1",
+      "url": "novelito.js",
+      "sha256": "bca3fb0a39f9e2d5eb667c645daf9a6dfdba4c4c8e9bb8a1f83ae0937cea9f11",
+      "base_url": "https://noveli.to",
+      "allowed_domains": [
+        "noveli.to"
+      ],
+      "nsfw": false,
+      "icon": "icons/novelito.png",
+      "api": 2
+    },
+    {
       "id": "novelnice",
       "name": "NovelNice",
       "lang": "en",
@@ -214,6 +303,37 @@
       "icon": "icons/novelnice.png"
     },
     {
+      "id": "novelphoenix",
+      "name": "Novel Phoenix",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "novelphoenix.js",
+      "sha256": "96667b386a95260ec821e08f8318489f88518141cc2c558d61794ff6f5b13b55",
+      "base_url": "https://novelphoenix.com",
+      "allowed_domains": [
+        "novelphoenix.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/novelphoenix.png"
+    },
+    {
+      "id": "novelpia",
+      "name": "Novelpia",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "novelpia.js",
+      "sha256": "32cdefc5105653fcb9f370803abed2c02323233e1149d35188df120996483e5a",
+      "base_url": "https://global.novelpia.com",
+      "allowed_domains": [
+        "global.novelpia.com",
+        "api-global.novelpia.com",
+        "gn.novelpia.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/novelpia.png",
+      "api": 2
+    },
+    {
       "id": "novelping",
       "name": "NovelPing",
       "lang": "en",
@@ -226,6 +346,20 @@
       ],
       "nsfw": false,
       "icon": "icons/novelping.png"
+    },
+    {
+      "id": "novgo",
+      "name": "Novgo",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "novgo.js",
+      "sha256": "2d96ab9e03bbc926ad4d82ad5fa49690aed7a2d9d55adb14c5f73d88a94067cd",
+      "base_url": "https://novgo.net",
+      "allowed_domains": [
+        "novgo.net"
+      ],
+      "nsfw": false,
+      "icon": "icons/novgo.png"
     },
     {
       "id": "pawread",
@@ -259,6 +393,50 @@
       "icon": "icons/royalroad.png"
     },
     {
+      "id": "scribblehub",
+      "name": "Scribble Hub",
+      "lang": "en",
+      "version": "1.1.1",
+      "url": "scribblehub.js",
+      "sha256": "48fb2e1a19549ddee6fb7c406751af892004772544b9f04c2eb6381dcea28a7e",
+      "base_url": "https://www.scribblehub.com",
+      "allowed_domains": [
+        "scribblehub.com",
+        "cdn.scribblehub.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/scribblehub.png"
+    },
+    {
+      "id": "scrollerspub",
+      "name": "ScrollersPub",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "scrollerspub.js",
+      "sha256": "8d630c0c87425bc8ac2fc3f4a7af96f47f000db1867626701cc57dce7402f177",
+      "base_url": "https://www.scrollerspub.com",
+      "allowed_domains": [
+        "scrollerspub.com",
+        "cdn.irakich.st"
+      ],
+      "nsfw": false,
+      "icon": "icons/scrollerspub.png"
+    },
+    {
+      "id": "thenovel",
+      "name": "TheNovel",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "thenovel.js",
+      "sha256": "390abd9acb4c7dc7555e212caad623fad394ab0cdd8da7c4f44fe3a99141aabf",
+      "base_url": "https://thenovel.net",
+      "allowed_domains": [
+        "thenovel.net"
+      ],
+      "nsfw": false,
+      "icon": "icons/thenovel.png"
+    },
+    {
       "id": "webnovel",
       "name": "Webnovel",
       "lang": "en",
@@ -274,6 +452,69 @@
       ],
       "nsfw": false,
       "icon": "icons/webnovel.png"
+    },
+    {
+      "id": "woopread",
+      "name": "WoopRead",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "woopread.js",
+      "sha256": "865c1a3f9d509c335b0f7bf30678dfb21e26a3ee6594a871bd116c22c6e23a9e",
+      "base_url": "https://woopread.com",
+      "allowed_domains": [
+        "woopread.com",
+        "imgcdn.woopread.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/woopread.png"
+    },
+    {
+      "id": "wtrlab",
+      "name": "WTR-LAB",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "wtrlab.js",
+      "sha256": "bdbcd63570f6491b43c8ce710d1483c5d81e8e1193b7122d492539deb9830132",
+      "base_url": "https://wtr-lab.com",
+      "allowed_domains": [
+        "wtr-lab.com",
+        "img.wtr-lab.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/wtrlab.png",
+      "api": 2
+    },
+    {
+      "id": "wuxiabox",
+      "name": "WuxiaBox",
+      "lang": "en",
+      "version": "1.0.0",
+      "url": "wuxiabox.js",
+      "sha256": "cf70ef40a9b21f3471831af58598d55e711c67e55fc3776da32dd3f1594de0e0",
+      "base_url": "https://www.wuxiabox.com",
+      "allowed_domains": [
+        "wuxiabox.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/wuxiabox.png"
+    },
+    {
+      "id": "wuxiaworld",
+      "name": "WuxiaWorld",
+      "lang": "en",
+      "version": "1.0.1",
+      "url": "wuxiaworld.js",
+      "sha256": "ce2a557005e7955e9fa0b4dbf10230252875e9de7b2da2b841ee899803c1e1da",
+      "base_url": "https://www.wuxiaworld.com",
+      "allowed_domains": [
+        "wuxiaworld.com",
+        "www.wuxiaworld.com",
+        "api2.wuxiaworld.com",
+        "cdn.wuxiaworld.com"
+      ],
+      "nsfw": false,
+      "icon": "icons/wuxiaworld.png",
+      "api": 2
     }
   ]
 }

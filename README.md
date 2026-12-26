@@ -13,6 +13,11 @@ A plugin calls `defineHtmlSource({...})` with the site's URLs and CSS selectors;
 `docs/sources.md` in the app repo for the full API (`bt.http`, `bt.html`, `bt.url`). Set `nsfw: true` for a
 mostly adult site. Bump `version` with every change so installed copies update.
 
+Plugins that set `api: 2` can also use `bt.http.send(url, {method, headers, body, binary})` for JSON or gRPC-web
+APIs, `bt.http.cookie(url, name)` for a token the site keeps in a cookie after Sign In, `fetchList(url)` for list
+pages a plain GET can't reach, and `bt.needSignIn(message)` when a chapter needs an account (set `signInUrl`; the
+app then offers Sign In instead of saving a cut-off chapter).
+
 Logo: `tools/fetch_source_icon.py <id> <site url>` saves `icons/<id>.png`. Check it by eye.
 
 ## Testing
