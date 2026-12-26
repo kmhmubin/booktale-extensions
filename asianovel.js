@@ -19,7 +19,7 @@ defineHtmlSource({
   name: 'Asianovel',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.1.0',
   allowedDomains: ['asianovel.net'],
   popularUrl: (page) => `${BASE}/stories/${pageP(page)}?orderby=likes`,
   searchUrl: (q, page) => `${BASE}/${pageP(page)}?s=${q}&post_type=fcn_story`,
@@ -74,6 +74,6 @@ defineHtmlSource({
   // Affiliate cards sit between paragraphs, hidden on the page.
   content: (html) => {
     const box = bt.html.selectFirst(html, 'section#chapter-content div.chapter-formatting') || bt.html.selectFirst(html, 'section#chapter-content');
-    return box?.html.replace(/<(script|style|aside|form|iframe)[\s\S]*?<\/\1>/g, '').replace(/<div[^>]*(asku-|data-asku-slot)[\s\S]*?<\/div>/g, '');
+    return box?.html.replace(/<(script|style|aside|form|iframe)[\s\S]*?<\/\1>/g, '').replace(/(<p[^>]*>)\s*#{1,6}\s+/g, '$1').replace(/<div[^>]*(asku-|data-asku-slot)[\s\S]*?<\/div>/g, '');
   },
 });

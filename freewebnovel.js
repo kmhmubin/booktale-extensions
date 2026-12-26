@@ -4,9 +4,10 @@ defineHtmlSource({
   name: 'FreeWebNovel',
   baseUrl: 'https://freewebnovel.com',
   lang: 'en',
-  version: '1.1.0',
+  version: '1.2.0',
   // Page 1 has no number: /sort/most-popular/1 is a 301 to it.
   popularUrl: (page) => `https://freewebnovel.com/sort/most-popular${page > 1 ? '/' + page : ''}`,
+  authorUrl: (name) => `https://freewebnovel.com/author/${encodeURIComponent(name)}`,
   searchUrl: (q, page) => `https://freewebnovel.com/search?keyword=${q}${page > 1 ? '&page=' + page : ''}`,
   // The site lists one sort, or one genre, or Completed (overall or in a genre). Search takes no filters.
   filters: [

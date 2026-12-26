@@ -18,7 +18,7 @@ const GENRES = [
   ['lgbt-female', 'LGBT+'],
 ];
 const bookId = (url) => /_(\d{10,})/.exec(url)?.[1] || /\/book\/(\d{10,})/.exec(url)?.[1];
-const cover = (id) => `https://book-pic.webnovel.com/bookcover/${id}/300/300.jpg`;
+const cover = (id) => `https://book-pic.webnovel.com/bookcover/${id}?imageMogr2/thumbnail/300x`;
 /** A JSON string field from the page's embedded book data. */
 const field = (html, name) => {
   const m = new RegExp(`"${name}":("(?:[^"\\\\]|\\\\.)*"|[\\d.]+)`).exec(html);
@@ -30,33 +30,41 @@ const field = (html, name) => {
 };
 const meta = (html, prop) => bt.html.selectFirst(html, `meta[property="og:${prop}"]`)?.attrs.content || null;
 
+// Each list is one page of 20. The popular feed goes on through the other rankings, then the genres; the place in
+// it rides in the #fragment, which never reaches the site.
+const FEED = [
+  ...RANKS.map(([id]) => `${BASE}/ranking/novel/all_time/${id}`),
+  ...GENRES.map(([id]) => `${BASE}/stories/novel-${id}`),
+].map((url, i, all) => `${url}#feed${i + 1}/${all.length}`);
+
 defineHtmlSource({
   id: 'webnovel',
   name: 'Webnovel',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.1.0',
+  version: '1.2.0',
   allowedDomains: ['webnovel.com', 'm.webnovel.com', 'www.webnovel.com', 'book-pic.webnovel.com'],
   // Signed in on the site, chapters bought there read here too.
   signInUrl: 'https://passport.webnovel.com/login.html',
-  popularUrl: () => `${BASE}/ranking/novel/all_time/power_rank`,
+  popularUrl: (page) => FEED[page - 1] || FEED[0],
   searchUrl: (q) => `${BASE}/search?keywords=${q}`,
   filters: [
     { id: 'rank', label: 'Rankings', kind: 'chips', options: RANKS.map(([id, label]) => ({ id, label })) },
     { id: 'genre', label: 'Genres', kind: 'chips', optional: true, options: GENRES.map(([id, label]) => ({ id, label })) },
   ],
-  browseUrl: (page, picked) =>
+  browseUrl: (_page, picked) =>
     picked.genre?.[0]
       ? `${BASE}/stories/novel-${picked.genre[0]}`
       : `${BASE}/ranking/novel/all_time/${picked.rank?.[0] || 'power_rank'}`,
   // Cover images load by script; the cover URL follows from the book id.
-  list: (html) => {
+  list: (html, url) => {
     const seen = new Set();
     const novels = bt.html
       .select(html, 'a[href^="/book/"][title]')
       .map((a) => ({ title: a.attrs.title, url: bt.url.resolve(BASE, a.attrs.href), cover: cover(bookId(a.attrs.href)) }))
       .filter((n) => bookId(n.url) && !seen.has(n.url) && seen.add(n.url));
-    return { novels, hasNext: false };
+    const [at, more] = (url.split('#feed')[1] || '').split('/');
+    return { novels, hasNext: +at < +more };
   },
   novelPage: (url) => {
     const html = bt.http.get(url);

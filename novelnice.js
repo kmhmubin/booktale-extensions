@@ -15,9 +15,10 @@ defineHtmlSource({
   name: 'NovelNice',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.1.0',
   allowedDomains: ['novelnice.com'],
   popularUrl: (page) => `${BASE}/novels?sort=views&page=${page}`,
+  authorUrl: (name, page) => `${BASE}/novel-author/${encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'))}${page > 1 ? '/page/' + page : ''}/`,
   searchUrl: (q, page) => `${BASE}/novels?q=${q}&page=${page}`,
   filters: [
     {

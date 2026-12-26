@@ -11,7 +11,7 @@ defineHtmlSource({
   name: 'Scribble Hub',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.1.1',
+  version: '1.1.2',
   allowedDomains: ['scribblehub.com', 'cdn.scribblehub.com'],
   popularUrl: (page) => rank(1, page),
   searchUrl: (q, page) => `${BASE}/series-finder/?sf=1&sh=${q}${page > 1 ? '&pg=' + page : ''}`,
@@ -32,7 +32,7 @@ defineHtmlSource({
   ],
   browseUrl: (page, picked) => rank(picked.sort?.[0] || '1', page),
   // ponytail: an empty search never shows the awaited rows, so it ends as a failed render, not an empty list.
-  fetchList: (url) => page(url, 'div.search_main_box'),
+  fetchList: (url) => page(url, 'div.search_main_box, a.page-link.next'),
   list: {
     item: 'div.search_main_box',
     link: 'div.search_title a',

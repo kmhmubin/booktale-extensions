@@ -18,9 +18,10 @@ defineHtmlSource({
   name: 'Novgo',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.1.0',
   allowedDomains: ['novgo.net'],
   popularUrl: (page) => `${BASE}/most-popular${pageQ(page)}`,
+  authorUrl: (name, page) => `${BASE}/author/${encodeURIComponent(name).replace(/%20/g, '+')}${page > 1 ? '?page=' + page : ''}`,
   searchUrl: (q, page) => `${BASE}/search?keyword=${q}${pageQ(page, '&')}`,
   filters: [
     {

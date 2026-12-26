@@ -2,17 +2,19 @@
 // links redirect to freewebnovel.com.
 const BASE = 'https://libread.com';
 const n = (page) => (page > 1 ? '/' + page : '');
+// Most Popular is one page of 50; the latest releases follow it, so the feed goes on.
+const popular = (page) => `${BASE}/sort/${page > 1 ? 'latest-release' + n(page - 1) : 'most-popular'}`;
 
 defineHtmlSource({
   id: 'libread',
   name: 'LibRead',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.1.0',
   allowedDomains: ['libread.com', 'freewebnovel.com'],
-  // Most Popular is one page of 50.
-  popularUrl: () => `${BASE}/sort/most-popular`,
+  popularUrl: popular,
   // Search is a POST form and answers one page.
+  authorUrl: (name) => `${BASE}/author/${encodeURIComponent(name)}`,
   searchForm: (q) => ({ url: `${BASE}/search`, form: { searchkey: q } }),
   filters: [
     {
@@ -78,13 +80,13 @@ defineHtmlSource({
     const genre = picked.genre?.[0];
     if (genre) return `${BASE}/genre/${genre}${n(page)}`;
     const sort = picked.sort?.[0] || 'latest-release';
-    return `${BASE}/sort/${sort}${sort === 'most-popular' ? '' : n(page)}`;
+    return sort === 'most-popular' ? popular(page) : `${BASE}/sort/${sort}${n(page)}`;
   },
   list: {
     item: 'div.li-row',
     link: 'h3.tit > a',
     cover: 'div.pic img',
-    next: 'div.pages strong + a',
+    next: 'div.pages strong + a, meta[property="og:url"][content$="/sort/most-popular"]',
     genre: 'span.glyphicon-th-list + div.right a',
   },
   novelPage: {

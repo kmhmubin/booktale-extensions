@@ -23,10 +23,11 @@ defineHtmlSource({
   name: 'Novel Phoenix',
   baseUrl: BASE,
   lang: 'en',
-  version: '1.0.0',
+  version: '1.1.0',
   rate: 1000,
   allowedDomains: ['novelphoenix.com'],
   popularUrl: (page) => `${BASE}/genre-all/sort-popular/status-all/all-novel?page=${page}`,
+  authorUrl: (name, page) => `${BASE}/author/${encodeURIComponent(name.toLowerCase().replace(/\s+/g, '-'))}${page > 1 ? '?page=' + page : ''}`,
   searchUrl: (q, page) => `${BASE}/search?keyword=${q}&type=both&page=${page}`,
   filters: [
     {
